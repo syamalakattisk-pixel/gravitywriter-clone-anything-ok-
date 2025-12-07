@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MultiTool 1000+ Char Generator</title>
+<style>
+:root{--bg:#071428;--card:#0c1b2a;--accent:#10b981;--muted:#98aabb;--glass: rgba(255,255,255,0.03);--glass-2: rgba(255,255,255,0.02);}
+body{margin:0;font-family:Inter, "Noto Sans Telugu", Roboto, system-ui;background:linear-gradient(180deg,#031026,#071428);color:#e6f3f6;padding:20px;}
+.wrap{max-width:1150px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+header h1{margin:0;font-size:20px}
+header .small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:16px}
+.card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6);}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#fff}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:8px}
+.btn{background:var(--accent);border:0;color:#042018;padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn.secondary{background:#1f2937;color:#e6f3f6}
+.muted{color:var(--muted);font-size:13px}
+.outputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.outbox{background:var(--glass-2);padding:10px;border-radius:8px;min-height:160px;overflow:auto}
+.outheader{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chip{display:inline-block;padding:6px 8px;border-radius:999px;background:#042b2b;color:#9ff3dd;font-size:12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.copybtn{background:#0b1220;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+footer{margin-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:1000px){ .grid{grid-template-columns:1fr} .outputs{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>MultiTool 1000+ Char Generator</h1>
+<div class="small">Generate YouTube scripts, Blog articles, Stories, eBooks, Instagram captions — outputs 1000+ characters ready for AI tools.</div>
+</div>
+<div class="small">Save as index.html → Upload to GitHub → Pages → Live website</div>
+</header>
+
+<div class="grid">
+<div class="card">
+<label>Topic / Idea</label>
+<input id="topic" placeholder="Ex: Telugu devotional song about hope" value="Telugu devotional song about hope">
+<label style="margin-top:10px">Tone / Voice</label>
+<select id="tone">
+<option>Devotional</option>
+<option>Friendly</option>
+<option>Formal</option>
+<option>Educational</option>
+<option>Motivational</option>
+</select>
+<label style="margin-top:10px">Language</label>
+<select id="lang">
+<option>Telugu</option>
+<option>English</option>
+</select>
+<label style="margin-top:10px">Keywords / Hashtags</label>
+<input id="keywords" placeholder="telugu, worship, hope">
+
+<label style="margin-top:10px">Select Outputs</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="youtube" checked> YouTube Script</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="instagram" checked> Instagram Caption</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="blog" checked> Blog Article</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="story"> Short Story</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="ebook"> eBook Outline</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="image"> AI Image Prompts</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="opt" value="thumbnail"> Thumbnail Text</label>
+</div>
+
+<div style="margin-top:12px" class="controls">
+<button class="btn" id="genBtn">Generate All</button>
+<button class="btn secondary" id="clearBtn">Clear Outputs</button>
+</div>
+</div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><span class="chip">MultiTool</span> <strong id="heading">No outputs yet</strong></div>
+<div class="muted">Ready prompts for GravityWrite / ChatGPT</div>
+</div>
+<div class="outputs" id="outputs"></div>
+
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="copybtn" id="copyAll">Copy All</button>
+<button class="copybtn" id="downloadAll">Download All</button>
+</div>
+</div>
+</div>
+
+<footer>
+<div>Host: Save as <strong>index.html</strong> → GitHub Pages. Works mobile & desktop.</div>
+</footer>
+</div>
+
+<script>
+function esc(s){return (s||'').toString();}
+function joinKeywords(kw){return kw.split(',').map(x=>x.trim()).filter(Boolean).join(', ');}
+function makePrompt(type, topic,tone,lang,keywords){
+let base = `Topic: "${topic}"\nTone: ${tone}\nLanguage: ${lang}\nKeywords: ${keywords}\n`;
+if(type==='youtube') return base+"Generate a detailed YouTube video script, 1000+ characters, sections, B-roll, on-screen text, CTA, and 3 suggested titles with tags.";
+if(type==='instagram') return base+"Write an Instagram caption 1000+ characters, include hook, CTA, hashtags, 3 variations.";
+if(type==='blog') return base+"Write an SEO optimized Blog article 1000+ characters, H1,H2s, paragraph content, meta title, description, internal links, FAQs.";
+if(type==='story') return base+"Write a short story 1000+ characters, 3 characters, clear beginning-middle-end, moral at end, descriptive language.";
+if(type==='ebook') return base+"Create an eBook outline 1000+ characters, blurb, table of contents 8-10 chapters, bullet subtopics, chapter word counts.";
+if(type==='image') return base+"Create 6 AI image prompts, detailed scene, style, mood, camera angle, color palette, alt-text, 1000+ characters.";
+if(type==='thumbnail') return base+"Suggest 6 thumbnail title options, layout, text placement, main image suggestion, color scheme, description 1000+ characters.";
+return "";
+}
+
+const outputsEl=document.getElementById('outputs');
+const headingEl=document.getElementById('heading');
+
+document.getElementById('genBtn').addEventListener('click', ()=>{
+let topic=esc(document.getElementById('topic').value).trim();
+if(!topic){alert('Enter topic');return;}
+let tone=esc(document.getElementById('tone').value);
+let lang=esc(document.getElementById('lang').value);
+let keywords=joinKeywords(esc(document.getElementById('keywords').value));
+let opts=Array.from(document.querySelectorAll('.opt')).filter(c=>c.checked).map(c=>c.value);
+
+headingEl.textContent=topic;
+outputsEl.innerHTML='';
+
+opts.forEach(o=>{
+let text=makePrompt(o,topic,tone,lang,keywords);
+let box=document.createElement('div'); box.className='outbox';
+box.innerHTML=`<div class="outheader"><strong>${o.toUpperCase()}</strong><button class="copybtn">Copy</button></div><pre style="white-space:pre-wrap;font-family:inherit;margin:0">${text}</pre>`;
+outputsEl.appendChild(box);
+box.querySelector('button').addEventListener('click',()=>{
+navigator.clipboard.writeText(text).then(()=>alert('Copied to clipboard'));
+});
+});
+});
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{outputsEl.innerHTML='';headingEl.textContent='No outputs yet';});
+document.getElementById('copyAll').addEventListener('click', ()=>{
+let all='';document.querySelectorAll('.outbox pre').forEach(p=>{all+=p.innerText+'\n\n'});navigator.clipboard.writeText(all).then(()=>alert('All copied'));
+});
+document.getElementById('downloadAll').addEventListener('click', ()=>{
+let all='';document.querySelectorAll('.outbox pre').forEach(p=>{all+=p.innerText+'\n\n---\n\n'});
+let blob=new Blob([all],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='multitool_outputs.txt';a.click();
+});
+</script>
+</body>
+</html>
